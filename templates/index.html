@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- ── SIDEBAR ─────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="#6366f1"/>
+            <path d="M7 14h4l2-5 3 10 2-5h3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>RAG Assistant</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode">
+          🌙
+        </button>
+      </div>
+      <p class="sidebar-subtitle">Upload docs · Ask questions</p>
+    </div>
+
+    <!-- Upload area -->
+    <div class="upload-section">
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" accept=".txt,.pdf,.docx,.png,.jpg,.jpeg,.webp" multiple hidden />
+        <div class="upload-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <p class="upload-text">Drop files here</p>
+        <p class="upload-hint">or <button class="link-btn" onclick="document.getElementById('fileInput').click()">browse</button></p>
+        <p class="upload-types">TXT · PDF · DOCX · PNG · JPG</p>
+      </div>
+
+      <!-- Upload progress -->
+      <div class="upload-progress hidden" id="uploadProgress">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <p id="uploadStatus">Processing...</p>
+      </div>
+    </div>
+
+    <!-- Uploaded documents list -->
+    <div class="docs-section">
+      <div class="docs-header">
+        <span>Documents</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="badge" id="docCount">0</span>
+          <button class="clear-btn" id="clearAllBtn" onclick="clearAllDocs()" title="Clear all documents">
+            Clear All
+          </button>
+        </div>
+      </div>
+      <div class="docs-list" id="docsList">
+        <p class="empty-msg">No documents yet.</p>
+      </div>
+    </div>
+
+    <!-- System status -->
+    <div class="status-bar" id="statusBar">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Checking...</span>
+    </div>
+  </aside>
+
+  <!-- ── MAIN CHAT AREA ───────────────────────────────────────── -->
+  <main class="chat-area">
+
+    <!-- Chat header -->
+    <div class="chat-header">
+      <h1>Ask your documents</h1>
+      <p id="chatSubtitle">Upload a document to get started.</p>
+    </div>
+
+    <!-- Messages -->
+    <div class="messages" id="messages">
+      <div class="welcome-msg">
+        <div class="welcome-icon">💡</div>
+        <h3>How it works</h3>
+        <ol>
+          <li>Upload a <strong>PDF, TXT, or DOCX</strong> file</li>
+          <li>Type your question in the box below</li>
+          <li>Get an AI answer <strong>based on your document</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Input area -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="questionInput"
+          placeholder="Ask anything about your documents..."
+          rows="1"
+          onkeydown="handleKeydown(event)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendQuestion()" title="Send (Enter)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <p class="input-hint">Enter to send · Shift+Enter for new line · Answers grounded in your documents</p>
+    </div>
+
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

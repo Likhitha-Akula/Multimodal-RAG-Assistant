@@ -1,0 +1,46 @@
+# ── Secret Keys (NEVER upload) ──────────────────
+.env
+
+# ── Auto-generated folders ───────────────────────
+vectorstore/
+uploads/
+__pycache__/
+utils/__pycache__/
+static/__pycache__/
+templates/__pycache__/
+
+# ── Python compiled files ─────────────────────────
+*.pyc
+*.pyo
+*.pyd
+*.pycache
+
+# ── Virtual environment ───────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Test / debug files ────────────────────────────
+debug_chunks.py
+create_test_chart.py
+create_test_table.py
+test_chart.png
+test_table.png
+test_image.png
+
+# ── OS generated files ────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── VS Code settings ──────────────────────────────
+.vscode/
+
+# ── Logs ──────────────────────────────────────────
+*.log
+logs/
+
+# ── Temporary files ───────────────────────────────
+*.tmp
+*.temp
