@@ -1,3 +1,13 @@
+---
+title: Multimodal RAG Assistant
+emoji: 🤖
+colorFrom: indigo
+colorTo: purple
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # 🤖 Multimodal RAG Assistant
 
 > An AI-powered document assistant that lets you upload PDFs, text files, Word documents, images, charts, and tables — then ask questions and get accurate, source-cited answers grounded in YOUR documents.
