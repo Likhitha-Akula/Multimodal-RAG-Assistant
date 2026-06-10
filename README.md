@@ -419,4 +419,5 @@ This project is licensed under the MIT License.
 
 ---
 
-*Built as a Final Year MCA Project — JNTUK University College of Engineering, Kakinada (2025–2027)*
+
+*Built during MCA Internship - JNTUK University College Of Engineering,Kakinada(2025-2027)*
